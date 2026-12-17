@@ -271,7 +271,7 @@ def _get_python_handler(config_path: Path) -> Any:
         config=config,
     )
     handlers = zensical_mkdocstrings.HANDLERS
-    return handlers.get_handler("python")  # ty:ignore[unresolved-attribute]
+    return handlers.get_handler("python")  # ty:ignore[missing-union-attribute]
 
 
 def _load_packages(handler: Any, packages: list[str]) -> dict[str, Module]:
