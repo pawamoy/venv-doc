@@ -50,6 +50,7 @@ def test_main(monkeypatch: pytest.MonkeyPatch) -> None:
     """Generate module pages without starting a web server."""
     generated = {}
     discovered_pythons = []
+    python_path = Path("python-for-venv")
     reset_mkdocstrings = zensical_mkdocstrings.reset
 
     def _serve(config_path: str, options: dict) -> None:
@@ -78,6 +79,7 @@ def test_main(monkeypatch: pytest.MonkeyPatch) -> None:
         assert python_handler._modules_collection["mkdocstrings_handlers.python"].is_module
 
     monkeypatch.setattr("venv_doc._internal.cli.serve", _serve)
+    monkeypatch.setattr("venv_doc._internal.cli._venv_python", lambda _venv: python_path)
     monkeypatch.setattr(
         "venv_doc._internal.cli._venv_packages",
         lambda python: (
@@ -95,7 +97,7 @@ def test_main(monkeypatch: pytest.MonkeyPatch) -> None:
         == 0
     )
     assert zensical_mkdocstrings.reset is reset_mkdocstrings
-    assert discovered_pythons == [Path(".venv/bin/python")]
+    assert discovered_pythons == [python_path]
     assert generated["options"] == {
         "dev_addr": "127.0.0.1:9000",
         "open": True,
